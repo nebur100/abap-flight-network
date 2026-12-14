@@ -1,0 +1,8 @@
+@EndUserText.label: 'Agencies visible by country'
+@MappingRole: true
+define role ZI_FNX_AGENCY {
+  grant select on ZI_FNX_AGENCY
+    where ( CountryCode ) = aspect pfcg_auth( ZFNX_AGCY,   // authorization object
+                                              ZFNX_LAND,   // authorization field (country)
+                                              ACTVT = '03' ); // 03 = display
+}
